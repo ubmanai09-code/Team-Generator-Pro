@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Team Generator</title>
+  <meta name="theme-color" content="#6366f1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<div id="app">
+
+  <!-- Top bar -->
+  <header id="topbar">
+    <span class="top-logo">TG</span>
+    <h1 id="appTitle">Team Generator</h1>
+    <span class="pill" id="hCount">0 players</span>
+    <button class="btn-lang" id="langToggleBtn">МН</button>
+  </header>
+
+  <!-- Content -->
+  <div id="content">
+
+    <!-- ── Players Tab ── -->
+    <div class="pnl on" id="pnlPlayers">
+
+      <div class="add-bar" id="addBar">
+        <button class="add-bar-tog" id="addBarTog">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span id="addBarTogLbl">Add player</span>
+
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="addPanel">
+          <div class="add-panel-inner">
+            <div class="add-row">
+              <input type="text" id="addNameInput" placeholder="Player name"
+                     maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false">
+              <input type="number" id="addScoreInput"
+                     placeholder="Score" min="0" value="">
+              <button class="btn-add" id="addBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span id="addBtnLbl">Add</span>
+              </button>
+            </div>
+            <div class="bulk-wrap">
+              <button class="btn-bulk-tog" id="bulkTogBtn">+ Add multiple players at once</button>
+              <div class="bulk-area" id="bulkArea">
+                <textarea id="bulkTa"
+                  placeholder="One name per line&#10;&#10;Alice&#10;Bob&#10;Charlie"></textarea>
+                <button class="btn-bulk-go" id="bulkAddBtn">Add All</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="list-hdr">
+        <span class="list-lbl" id="pCountLbl">No players</span>
+        <button class="btn-clr" id="clearAllBtn">Clear all</button>
+      </div>
+
+      <ul class="plist" id="playerList">
+        <li class="empty">
+          <div class="ei"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".35"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <p>Add players above to get started</p>
+        </li>
+      </ul>
+
+    </div>
+
+    <!-- ── Generate Tab ── -->
+    <div class="pnl" id="pnlGenerate">
+      <div class="gen-bar" id="genBar">
+        <button class="gen-bar-tog" id="genBarTog">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span class="gen-bar-info">
+            <span id="genBarModeLbl">Random</span>
+            <span class="gen-bar-sep">·</span>
+            <span id="genBarTeamsLbl">2 teams</span>
+          </span>
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="genPanel">
+          <div class="gsec">
+
+            <span class="slbl" id="distModeLbl">Distribution mode</span>
+            <div class="mode-row">
+              <div class="mopt on" id="modeRandom">
+                <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+                <span class="mn" id="modeRandomLbl">Random</span>
+                <span class="md" id="modeRandomDesc">Shuffle randomly</span>
+              </div>
+              <div class="mopt" id="modeBalanced">
+                <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="4"/><path d="M6 8l6-4 6 4"/><path d="M4 20h16"/><line x1="4" y1="14" x2="8" y2="14"/><line x1="16" y1="14" x2="20" y2="14"/></svg>
+                <span class="mn" id="modeBalancedLbl">Balanced</span>
+                <span class="md" id="modeBalancedDesc">Equal scores per team</span>
+              </div>
+            </div>
+
+            <span class="slbl" id="numTeamsLbl">Number of teams</span>
+            <div class="tc-row">
+              <button class="tc-btn" id="tcMinus">−</button>
+              <div class="tc-mid">
+                <span class="tc-n" id="tcNum">2</span>
+                <span class="tc-l" id="teamsLabel">teams</span>
+              </div>
+              <button class="tc-btn" id="tcPlus">+</button>
+            </div>
+
+            <div class="sum-box">
+              <div class="sum-row">
+                <span id="sumPlayersLbl">Players</span>
+                <span class="sum-val" id="sumPlayers">0</span>
+              </div>
+              <div class="sum-row">
+                <span id="sumPerTeamLbl">Per team</span>
+                <span class="sum-val" id="sumPerTeam">—</span>
+              </div>
+            </div>
+
+            <div id="alertWarn" class="abox aw hid">Not enough players. Add more or reduce teams.</div>
+            <div id="alertInfo" class="abox ai hid">Some players will be listed as substitutes.</div>
+
+            <button class="btn-gen" id="genBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span id="genBtnLbl">Generate Teams</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-wrap hid" id="resWrap">
+        <div class="res-hdr">
+          <span class="res-title" id="resTitle">Teams</span>
+          <div class="res-acts">
+            <button class="btn-act" id="regenBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.87"/></svg>
+              <span id="redoBtnLbl">Redo</span>
+            </button>
+            <button class="btn-act" id="copyBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyBtnLbl">Copy</span>
+            </button>
+          </div>
+        </div>
+        <div id="teamsOut"></div>
+      </div>
+    </div>
+
+    <!-- ── Score Tab ── -->
+    <div class="pnl" id="pnlScore"></div>
+
+    <!-- ── Lists Tab ── -->
+    <div class="pnl" id="pnlLists">
+      <div class="lsec">
+
+        <span class="slbl" id="saveAsListLbl">Save current players as a list</span>
+        <div class="sav-row">
+          <input type="text" id="listNameInput" placeholder="List name (e.g. Friday League)"
+                 maxlength="60" autocomplete="off">
+          <button class="btn-sav" id="saveListBtn"><span id="saveListBtnLbl">Save</span></button>
+        </div>
+
+        <span class="slbl" id="savedListsLbl">Saved lists</span>
+          <div id="savedListsEl">
+            <div class="empty" style="padding:18px 0">
+              <div class="ei"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".35"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+              <p>No saved lists yet</p>
+            </div>
+          </div>
+
+        <div class="div"></div>
+
+        <span class="slbl" id="importExportLbl">Import &amp; Export</span>
+        <div class="io-grid">
+          <label class="btn-io imp" style="cursor:pointer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="importCsvLbl">Import CSV</span>
+            <input type="file" id="fileInput" accept=".csv" style="display:none">
+          </label>
+          <button class="btn-io" id="expCsvBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span id="exportCsvBtn">Export CSV</span>
+          </button>
+        </div>
+
+        <div class="div"></div>
+
+        <span class="slbl" id="cloudListsLbl">Cloud lists</span>
+        <p class="cl-note" id="cloudNote">Lists sync to cloud when saved. Anyone can load by name.</p>
+        <div id="cloudListsEl"><div class="cl-loading">Loading…</div></div>
+
+      </div>
+</div><!-- /pnlLists -->
+
+  </div><!-- /content -->
+
+  <!-- Bottom nav -->
+  <nav id="nav">
+    <button class="nb on" data-pnl="pnlPlayers">
+      <svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span id="navPlayers">Players</span>
+    </button>
+    <button class="nb" data-pnl="pnlGenerate">
+      <svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span id="navGenerate">Generate</span>
+    </button>
+    <button class="nb" data-pnl="pnlScore">
+      <svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      <span id="navScore">Score</span>
+    </button>
+    <button class="nb" data-pnl="pnlLists">
+      <svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span id="navLists">Lists</span>
+    </button>
+  </nav>
+  <div id="footer"><strong>TG 1.2</strong> &nbsp;&middot;&nbsp; &copy; Murat D. 2026</div>
+
+</div><!-- /app -->
+<div id="toast"></div>
+
+<script src="lang.js?v=3"></script>
+<script src="app.js?v=11"></script>
+</body>
+</html>
